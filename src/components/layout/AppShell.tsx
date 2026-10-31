@@ -83,6 +83,13 @@ export const AppShell: React.FC<AppShellProps> = ({
             )}
 
             <Link
+              to="/glossary"
+              className="min-h-[48px] px-3 py-2 rounded-md border border-border bg-surface hover:bg-surface-alt font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors"
+            >
+              <span>{lang === 'ur' ? 'آسان لغت' : 'Glossary'}</span>
+            </Link>
+
+            <Link
               to="/settings"
               className="min-h-[48px] px-3.5 py-2 rounded-md border border-border bg-surface hover:bg-surface-alt font-medium text-sm flex items-center gap-1.5 transition-colors"
             >

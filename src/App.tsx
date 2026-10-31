@@ -14,6 +14,8 @@ import MissionDone from './routes/MissionDone';
 import Progress from './routes/Progress';
 import Circle from './routes/Circle';
 import Stuck from './routes/Stuck';
+import Glossary from './routes/Glossary';
+import CheatCards from './routes/CheatCards';
 
 const RootRedirect: React.FC = () => {
   const { settings } = useStore();
@@ -47,6 +49,8 @@ const App: React.FC = () => {
         <Route path="/progress" element={<Progress />} />
         <Route path="/circle" element={<Circle />} />
         <Route path="/stuck" element={<Stuck />} />
+        <Route path="/glossary" element={<Glossary />} />
+        <Route path="/cards" element={<CheatCards />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/about" element={<About />} />
         <Route path="/kitchen-sink" element={<KitchenSink />} />
