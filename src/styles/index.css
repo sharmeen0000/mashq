@@ -1,0 +1,21 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Utility classes for Mashq */
+@layer components {
+  .btn-primary {
+    @apply min-h-[var(--btn-h)] min-w-[var(--tap-min)] px-6 py-3 rounded-lg font-semibold text-white bg-primary-700 hover:bg-primary-600 active:scale-[0.98] transition-all flex items-center justify-center gap-3 text-[length:var(--font-btn)];
+  }
+  
+  .btn-secondary {
+    @apply min-h-[var(--btn-h)] min-w-[var(--tap-min)] px-6 py-3 rounded-lg font-semibold text-text bg-surface border-2 border-border hover:bg-surface-alt active:scale-[0.98] transition-all flex items-center justify-center gap-3 text-[length:var(--font-btn)];
+  }
+
+  .tap-target {
+    @apply min-h-[var(--tap-min)] min-w-[var(--tap-min)] flex items-center justify-center;
+  }
+}
+

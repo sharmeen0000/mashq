@@ -1,0 +1,125 @@
+:root {
+  /* Brand & Core Palette */
+  --color-primary-700: #0B5D4B;
+  --color-primary-600: #0F766E;
+  --color-primary-100: #D9F2EC;
+  --color-accent-500: #E8A33D;
+  --color-accent-100: #FFF1D6;
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F1ECE3;
+  --color-border: #D9D2C5;
+  --color-text: #1F2A28;
+  --color-text-muted: #4B5A57;
+  --color-success: #1E7F4F;
+  --color-info: #2B6CB0;
+  --color-warning: #B7791F;
+  --color-danger: #B42318; /* ONLY real danger: scam red flags */
+  --color-practice-bg: #FFF1D6;
+  --color-practice-fg: #7A4B00;
+
+  /* Typography Base */
+  --font-base: 20px;
+  --font-h1: 32px;
+  --font-h2: 26px;
+  --font-btn: 20px;
+  --line-height-en: 1.5;
+  --line-height-ur: 1.9;
+
+  /* Spacing (4-pt grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(31, 42, 40, 0.08);
+  --shadow-2: 0 4px 14px rgba(31, 42, 40, 0.10);
+  --shadow-3: 0 12px 32px rgba(31, 42, 40, 0.14);
+
+  /* Touch Targets & Layout */
+  --tap-min: 56px;
+  --btn-h: 64px;
+  --content-max: 720px;
+  --focus-ring: 0 0 0 4px rgba(232, 163, 61, 0.55);
+}
+
+/* High Contrast Mode */
+[data-contrast="high"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F5F5F5;
+  --color-text: #000000;
+  --color-text-muted: #1A1A1A;
+  --color-primary-700: #003D32;
+  --color-primary-600: #004D40;
+  --color-border: #000000;
+  --color-practice-bg: #FFE599;
+  --color-practice-fg: #000000;
+  --shadow-1: none;
+  --shadow-2: 0 0 0 2px #000000;
+  --shadow-3: 0 0 0 3px #000000;
+}
+
+/* Text Size Variations */
+[data-text-size="normal"] {
+  --font-base: 20px;
+  --font-h1: 32px;
+  --font-h2: 26px;
+  --font-btn: 20px;
+}
+
+[data-text-size="large"] {
+  --font-base: 24px;
+  --font-h1: 38px;
+  --font-h2: 30px;
+  --font-btn: 24px;
+}
+
+[data-text-size="xl"] {
+  --font-base: 28px;
+  --font-h1: 44px;
+  --font-h2: 34px;
+  --font-btn: 28px;
+}
+
+/* Base resets & typography */
+html {
+  font-size: var(--font-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: var(--line-height-en);
+}
+
+html[lang="ur"] {
+  line-height: var(--line-height-ur);
+  font-family: 'Noto Naskh Arabic', Tahoma, serif;
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Respect user's motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
