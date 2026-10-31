@@ -28,6 +28,8 @@ export interface CoachPanelProps {
   onSelectTrapChoice: (choiceId: string) => void;
   trapFeedback?: { good: boolean; text: string } | null;
   onSpeak?: (text: string) => void;
+  currentSentenceIndex?: number | null;
+  isPlayingVoice?: boolean;
 }
 
 export const CoachPanel: React.FC<CoachPanelProps> = ({
@@ -44,12 +46,16 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({
   onSelectTrapChoice,
   trapFeedback,
   onSpeak,
+  currentSentenceIndex,
+  isPlayingVoice,
 }) => {
   const isUrdu = lang === 'ur';
 
   const instructionText = isUrdu ? step.instruction.ur : step.instruction.en;
   const whyText = isUrdu ? step.why.ur : step.why.en;
   const nudgeText = isUrdu ? step.nudge.ur : step.nudge.en;
+
+  const sentences = instructionText.split(/(?<=[.!?۔])\s+/).filter(Boolean);
 
   const getHintButtonLabel = () => {
     if (hintLevel === 0) {
@@ -131,7 +137,18 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({
           <div className="space-y-2">
             <div className="flex items-start justify-between gap-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-text leading-tight">
-                {instructionText}
+                {sentences.map((sent, idx) => (
+                  <span
+                    key={idx}
+                    className={
+                      isPlayingVoice && currentSentenceIndex === idx
+                        ? 'bg-accent-100 text-text dark:bg-accent-900/50 rounded px-1 transition-colors duration-200'
+                        : 'transition-colors duration-200'
+                    }
+                  >
+                    {sent}{' '}
+                  </span>
+                ))}
               </h2>
               {onSpeak && (
                 <button

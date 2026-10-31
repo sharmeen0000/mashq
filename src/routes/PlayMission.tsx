@@ -42,7 +42,7 @@ export const PlayMission: React.FC = () => {
   const [mobileCoachOpen, setMobileCoachOpen] = useState(false);
 
   const currentStep = engine.getCurrentStep();
-  const { speak, stop: stopVoice } = useVoice();
+  const { speak, stop: stopVoice, isPlaying, currentSentenceIndex } = useVoice('mission');
 
   // Auto-read instruction on step advance if voice is enabled
   React.useEffect(() => {
@@ -219,6 +219,8 @@ export const PlayMission: React.FC = () => {
             onSelectTrapChoice={handleSelectTrapChoice}
             trapFeedback={trapFeedback}
             onSpeak={(text) => speak(text)}
+            currentSentenceIndex={currentSentenceIndex}
+            isPlayingVoice={isPlaying}
           />
         </div>
 
@@ -262,6 +264,8 @@ export const PlayMission: React.FC = () => {
             onSelectTrapChoice={handleSelectTrapChoice}
             trapFeedback={trapFeedback}
             onSpeak={(text) => speak(text)}
+            currentSentenceIndex={currentSentenceIndex}
+            isPlayingVoice={isPlaying}
           />
         </Sheet>
       </div>

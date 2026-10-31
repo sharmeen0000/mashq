@@ -26,6 +26,16 @@ export function containsSensitiveData(input: string): boolean {
   );
 }
 
+// Redact sensitive patterns from text (CNIC, cards, OTPs, PINs)
+export function redactSensitiveInfo(input: string): string {
+  if (!input) return '';
+  return input
+    .replace(/\b\d{5}[- ]?\d{7}[- ]?\d{1}\b/g, '***-*******-*')
+    .replace(/\b(?:\d{4}[- ]?){3}\d{4}\b/g, '****-****-****-****')
+    .replace(/(?:otp|pin|code|خفیہ کوڈ|پن)[\s:=]*\d{3,6}/gi, '***')
+    .replace(/\b\d{4,6}\b/g, '***');
+}
+
 // Generate immediate privacy protection reply if secrets detected
 export function createRedactionReply(): AssistantReply {
   return {

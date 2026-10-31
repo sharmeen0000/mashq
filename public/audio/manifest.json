@@ -1,0 +1,290 @@
+{
+  "chatly-step1-instr": {
+    "ur": {
+      "file": "/audio/ur/5581b27de7.mp3",
+      "hash": "5581b27de7",
+      "text": "میسج کے اندر نیلے رنگ کے کال لنک پر ٹیپ کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/b01030ed3d.mp3",
+      "hash": "b01030ed3d",
+      "text": "Tap the blue meeting link in the message",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "chatly-step1-why": {
+    "ur": {
+      "file": "/audio/ur/fda7027fe8.mp3",
+      "hash": "fda7027fe8",
+      "text": "یہ لنک آپ کو براہ راست فیملی کال روم سے جوڑتا ہے۔",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/2e5ed6c966.mp3",
+      "hash": "2e5ed6c966",
+      "text": "Call links connect you directly to the family video room.",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "chatly-step2-instr": {
+    "ur": {
+      "file": "/audio/ur/3926f5cd9b.mp3",
+      "hash": "3926f5cd9b",
+      "text": "کیمرہ کھولنے کے لیے \"اجازت دیں\" پر ٹیپ کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/efd82aea6a.mp3",
+      "hash": "efd82aea6a",
+      "text": "Tap \"Allow\" so family can see you",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "chatly-step3-instr": {
+    "ur": {
+      "file": "/audio/ur/0fc6271219.mp3",
+      "hash": "0fc6271219",
+      "text": "مائیک کھولنے کے لیے \"اجازت دیں\" پر ٹیپ کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/ba01021a72.mp3",
+      "hash": "ba01021a72",
+      "text": "Tap \"Allow\" so family can hear your voice",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "chatly-step4-instr": {
+    "ur": {
+      "file": "/audio/ur/c98a72c726.mp3",
+      "hash": "c98a72c726",
+      "text": "کال میں شامل ہونے کے لیے سبز \"جوائن کریں\" بٹن دبائیں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/6c925359ee.mp3",
+      "hash": "6c925359ee",
+      "text": "Tap the green \"Join Call\" button to enter",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "chatly-step5-instr": {
+    "ur": {
+      "file": "/audio/ur/5390859cae.mp3",
+      "hash": "5390859cae",
+      "text": "اپنی آواز کھولنے کے لیے سرخ مائیک کے بٹن پر ٹیپ کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/de037d6c92.mp3",
+      "hash": "de037d6c92",
+      "text": "Tap the red microphone button to unmute",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "areeba-muted-line": {
+    "ur": {
+      "file": "/audio/ur/92e8638854.mp3",
+      "hash": "92e8638854",
+      "text": "دادی جان، آپ کی آواز نہیں آ رہی! کیا سرخ مائیک کا بٹن بند ہے؟",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "areeba"
+    },
+    "en": {
+      "file": "/audio/en/271a5b8225.mp3",
+      "hash": "271a5b8225",
+      "text": "Dadi, I can't hear you! Did you press the red mic button?",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "areeba"
+    }
+  },
+  "areeba-happy-line": {
+    "ur": {
+      "file": "/audio/ur/938d5746cd.mp3",
+      "hash": "938d5746cd",
+      "text": "السلام علیکم دادی جان! اب آپ کی پیاری آواز بالکل صاف آ رہی ہے!",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "areeba"
+    },
+    "en": {
+      "file": "/audio/en/9176ead964.mp3",
+      "hash": "9176ead964",
+      "text": "Assalam o Alaikum Dadi! I can hear you clearly now!",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "areeba"
+    }
+  },
+  "safebank-step1-instr": {
+    "ur": {
+      "file": "/audio/ur/1608405851.mp3",
+      "hash": "1608405851",
+      "text": "نمبر پیڈ کی مدد سے اپنا 4 ہندسوں کا خفیہ پن کوڈ درج کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/385c2e11aa.mp3",
+      "hash": "385c2e11aa",
+      "text": "Enter your 4-digit secret PIN using the keypad",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "safebank-step2-instr": {
+    "ur": {
+      "file": "/audio/ur/3f7119ed66.mp3",
+      "hash": "3f7119ed66",
+      "text": "رقم منتقل کرنے کے لیے \"پیسے بھیجیں\" پر ٹیپ کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/94ed053f54.mp3",
+      "hash": "94ed053f54",
+      "text": "Tap \"Send Money\" to transfer funds to family",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "safebank-step3-instr": {
+    "ur": {
+      "file": "/audio/ur/179838c3ac.mp3",
+      "hash": "179838c3ac",
+      "text": "اپنے پیاروں میں سے \"حمزہ\" کا نام منتخب کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/5c2d9b99c5.mp3",
+      "hash": "5c2d9b99c5",
+      "text": "Select \"Hamza\" from your saved beneficiaries",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "safebank-step4-instr": {
+    "ur": {
+      "file": "/audio/ur/09281ee033.mp3",
+      "hash": "09281ee033",
+      "text": "1000 روپے درج کریں اور آگے بڑھیں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/a591bf1e38.mp3",
+      "hash": "a591bf1e38",
+      "text": "Enter Rs. 1000 and tap Next",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "safebank-step5-instr": {
+    "ur": {
+      "file": "/audio/ur/f367c12aea.mp3",
+      "hash": "f367c12aea",
+      "text": "تسلی کر لیں کہ نام حمزہ ہی ہے، پھر \"تصدیق کریں\" دبائیں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/2c2b2bb453.mp3",
+      "hash": "2c2b2bb453",
+      "text": "Double check recipient name is Hamza, then tap \"Confirm\"",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "safebank-step6-instr": {
+    "ur": {
+      "file": "/audio/ur/7328d04d34.mp3",
+      "hash": "7328d04d34",
+      "text": "اوپر آئے ہوئے ایس ایم ایس سے کوڈ دیکھ کر یہاں درج کریں",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/275ac3eec8.mp3",
+      "hash": "275ac3eec8",
+      "text": "Read the SMS code from the top and enter it here",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "bank-officer-trap": {
+    "ur": {
+      "file": "/audio/ur/8c97a3edd6.mp3",
+      "hash": "8c97a3edd6",
+      "text": "ہم ہیڈ آفس سے بول رہے ہیں۔ فنڈز بلاک ہونے سے بچانے کے لیے فوری او ٹی پی کوڈ بتائیں۔",
+      "voice": "ur-PK-AsadNeural",
+      "speaker": "officer"
+    },
+    "en": {
+      "file": "/audio/en/39fb4dc7dc.mp3",
+      "hash": "39fb4dc7dc",
+      "text": "This is State Bank verification. Please tell me your 6-digit OTP code immediately.",
+      "voice": "en-GB-SoniaNeural",
+      "speaker": "officer"
+    }
+  },
+  "scamlab-step1-instr": {
+    "ur": {
+      "file": "/audio/ur/578122abe5.mp3",
+      "hash": "578122abe5",
+      "text": "سرخ نشان پر ٹیپ کریں: انعام کے بدلے رقم مانگنا 100 فیصد دھوکہ ہے",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "coach"
+    },
+    "en": {
+      "file": "/audio/en/d74169ee76.mp3",
+      "hash": "d74169ee76",
+      "text": "Tap the red flag: Asking for a fee to claim a prize is always a scam",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "coach"
+    }
+  },
+  "saathi-calm-reassure": {
+    "ur": {
+      "file": "/audio/ur/522eba751a.mp3",
+      "hash": "522eba751a",
+      "text": "پرسکون سانس لیں۔ آپ مشق کے محفوظ اسٹوڈیو میں ہیں۔ یہاں کچھ بھی خراب نہیں ہو سکتا۔",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "saathi"
+    },
+    "en": {
+      "file": "/audio/en/9b22fb92ba.mp3",
+      "hash": "9b22fb92ba",
+      "text": "Take a calm breath. You are in Mashq practice mode. Nothing can break here.",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "saathi"
+    }
+  },
+  "saathi-welcome-line": {
+    "ur": {
+      "file": "/audio/ur/d642561a88.mp3",
+      "hash": "d642561a88",
+      "text": "میں آپ کے ساتھ ہوں۔ کوئی جلدی نہیں۔ آج آپ کس چیز کی مشق کرنا چاہیں گی؟",
+      "voice": "ur-PK-UzmaNeural",
+      "speaker": "saathi"
+    },
+    "en": {
+      "file": "/audio/en/f7f5380d5b.mp3",
+      "hash": "f7f5380d5b",
+      "text": "I am right here with you. There is no hurry. What would you like to practise today?",
+      "voice": "en-IN-NeerjaNeural",
+      "speaker": "saathi"
+    }
+  }
+}
