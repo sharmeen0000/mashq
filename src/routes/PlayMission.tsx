@@ -11,6 +11,7 @@ import SpotlightOverlay from '../components/mission/SpotlightOverlay';
 import GhostFinger from '../components/mission/GhostFinger';
 import Sheet from '../components/ui/Sheet';
 import Button from '../components/ui/Button';
+import useVoice from '../hooks/useVoice';
 
 // Simulator placeholders (fully detailed simulators hooked in Phase P5-P7)
 import ChatlySimulator from '../simulators/chatly/ChatlySimulator';
@@ -41,6 +42,18 @@ export const PlayMission: React.FC = () => {
   const [mobileCoachOpen, setMobileCoachOpen] = useState(false);
 
   const currentStep = engine.getCurrentStep();
+  const { speak, stop: stopVoice } = useVoice();
+
+  // Auto-read instruction on step advance if voice is enabled
+  React.useEffect(() => {
+    if (settings.voiceOn && currentStep) {
+      const text = isUrdu ? currentStep.instruction.ur : currentStep.instruction.en;
+      speak(text, { utteranceId: currentStep.id });
+    }
+    return () => {
+      stopVoice();
+    };
+  }, [currentStep, isUrdu, settings.voiceOn, speak, stopVoice]);
 
   const handleSimulatorEvent = useCallback(
     (evt: SimEvent) => {
@@ -205,6 +218,7 @@ export const PlayMission: React.FC = () => {
             onRestartStep={handleRestartStep}
             onSelectTrapChoice={handleSelectTrapChoice}
             trapFeedback={trapFeedback}
+            onSpeak={(text) => speak(text)}
           />
         </div>
 
@@ -247,6 +261,7 @@ export const PlayMission: React.FC = () => {
             onRestartStep={handleRestartStep}
             onSelectTrapChoice={handleSelectTrapChoice}
             trapFeedback={trapFeedback}
+            onSpeak={(text) => speak(text)}
           />
         </Sheet>
       </div>

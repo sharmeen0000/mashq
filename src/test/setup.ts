@@ -18,5 +18,24 @@ if (typeof window !== 'undefined') {
       dispatchEvent: () => true,
     } as unknown as SpeechSynthesis;
   }
+
+  if (!window.SpeechSynthesisUtterance) {
+    const MockUtterance = class {
+      text: string = '';
+      lang: string = 'en-US';
+      pitch: number = 1;
+      rate: number = 1;
+      voice: SpeechSynthesisVoice | null = null;
+      onstart: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(text: string) {
+        this.text = text;
+      }
+    };
+    window.SpeechSynthesisUtterance = MockUtterance as unknown as typeof SpeechSynthesisUtterance;
+    // @ts-expect-error Mocking global SpeechSynthesisUtterance in jsdom
+    globalThis.SpeechSynthesisUtterance = MockUtterance;
+  }
 }
 
