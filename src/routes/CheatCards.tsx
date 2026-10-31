@@ -19,7 +19,7 @@ export const CheatCards: React.FC = () => {
 
   return (
     <AppShell lang={isUrdu ? 'ur' : 'en'}>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-12 w-full">
+      <div className="max-w-[var(--content-desktop-max)] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-12 w-full">
         {/* Screen-Only Header */}
         <div className="print:hidden space-y-4">
           <div className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl">

@@ -52,7 +52,34 @@
   --tap-min: 56px;
   --btn-h: 64px;
   --content-max: 720px;
+  --content-desktop-max: 1200px;
   --focus-ring: 0 0 0 4px rgba(232, 163, 61, 0.55);
+
+  /* Safe Area Insets */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Night Mode (Warm Dark, WCAG AA compliant) */
+[data-theme="night"] {
+  --color-bg: #14201E;
+  --color-surface: #1D2B28;
+  --color-surface-alt: #243532;
+  --color-text: #F2EFE8;
+  --color-text-muted: #A3B5B1;
+  --color-border: #324743;
+  --color-primary-700: #106857;
+  --color-primary-600: #167D6A;
+  --color-primary-100: #1C3833;
+  --color-accent-500: #F0B35A;
+  --color-accent-100: #382A14;
+  --color-practice-bg: #2B2313;
+  --color-practice-fg: #F0B35A;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.6);
 }
 
 /* High Contrast Mode */
@@ -70,6 +97,18 @@
   --shadow-1: none;
   --shadow-2: 0 0 0 2px #000000;
   --shadow-3: 0 0 0 3px #000000;
+}
+
+/* Senior Mode (Ultra-simplified, enlarged touch targets) */
+[data-senior-mode="true"] {
+  --tap-min: 64px;
+  --btn-h: 72px;
+  --font-base: 24px;
+  --font-h1: 38px;
+  --font-h2: 30px;
+  --font-btn: 24px;
+  --space-4: 20px;
+  --space-5: 28px;
 }
 
 /* Text Size Variations */
@@ -105,6 +144,12 @@ html {
 html[lang="ur"] {
   line-height: var(--line-height-ur);
   font-family: 'Noto Naskh Arabic', Tahoma, serif;
+}
+
+/* Noto Nastaliq Urdu (Display headings only, line-height >= 2 to avoid clipping) */
+.font-nastaliq {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', Tahoma, serif;
+  line-height: 2.2 !important;
 }
 
 /* Accessible focus ring */

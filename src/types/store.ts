@@ -1,6 +1,7 @@
 export type Lang = 'en' | 'ur';
 export type TextSize = 'normal' | 'large' | 'xl';
 export type ContrastMode = 'normal' | 'high';
+export type ThemeMode = 'day' | 'night';
 export type WorryType = 'breaking' | 'money' | 'tricked' | 'foolish';
 export type GoalType = 'connect' | 'money' | 'safety' | 'social' | 'forms';
 
@@ -8,6 +9,9 @@ export interface UserSettings {
   lang: Lang;
   textSize: TextSize;
   contrast: ContrastMode;
+  theme?: ThemeMode;
+  seniorMode?: boolean;
+  leftHanded?: boolean;
   voiceOn: boolean;
   voiceSpeed: number; // 0.75 | 0.9 | 1.0
   commandsOn: boolean;
@@ -50,6 +54,9 @@ export interface AppState {
   setLang: (lang: Lang) => void;
   setTextSize: (size: TextSize) => void;
   setContrast: (contrast: ContrastMode) => void;
+  setTheme: (theme: ThemeMode) => void;
+  setSeniorMode: (enabled: boolean) => void;
+  setLeftHanded: (enabled: boolean) => void;
   setOnboarded: (onboarded: boolean) => void;
   
   // Progress Actions

@@ -11,7 +11,7 @@ export const About: React.FC = () => {
 
   return (
     <AppShell lang={settings.lang}>
-      <div className="max-w-[var(--content-max)] mx-auto p-4 sm:p-6 space-y-8">
+      <div className="max-w-[var(--content-desktop-max)] mx-auto p-4 sm:p-6 space-y-8 w-full">
         <header className="space-y-2">
           <div className="flex items-center gap-3">
             <h1 className="text-3xl font-bold text-primary-700">

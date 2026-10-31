@@ -1,12 +1,15 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { AppState, UserSettings, Lang, TextSize, ContrastMode } from '../types/store';
+import { AppState, UserSettings, Lang, TextSize, ContrastMode, ThemeMode } from '../types/store';
 import i18n from '../i18n';
 
 const defaultSettings: UserSettings = {
   lang: 'en',
   textSize: 'normal',
   contrast: 'normal',
+  theme: 'day',
+  seniorMode: false,
+  leftHanded: false,
   voiceOn: true,
   voiceSpeed: 0.9,
   commandsOn: false,
@@ -45,6 +48,15 @@ export const useStore = create<AppState>()(
           if (newSettings.contrast) {
             document.documentElement.setAttribute('data-contrast', newSettings.contrast);
           }
+          if (newSettings.theme) {
+            document.documentElement.setAttribute('data-theme', newSettings.theme);
+          }
+          if (newSettings.seniorMode !== undefined) {
+            document.documentElement.setAttribute('data-senior-mode', String(newSettings.seniorMode));
+          }
+          if (newSettings.leftHanded !== undefined) {
+            document.documentElement.setAttribute('data-left-handed', String(newSettings.leftHanded));
+          }
           return { settings: updated };
         }),
 
@@ -66,6 +78,24 @@ export const useStore = create<AppState>()(
         set((state) => {
           document.documentElement.setAttribute('data-contrast', contrast);
           return { settings: { ...state.settings, contrast } };
+        }),
+
+      setTheme: (theme: ThemeMode) =>
+        set((state) => {
+          document.documentElement.setAttribute('data-theme', theme);
+          return { settings: { ...state.settings, theme } };
+        }),
+
+      setSeniorMode: (enabled: boolean) =>
+        set((state) => {
+          document.documentElement.setAttribute('data-senior-mode', String(enabled));
+          return { settings: { ...state.settings, seniorMode: enabled } };
+        }),
+
+      setLeftHanded: (enabled: boolean) =>
+        set((state) => {
+          document.documentElement.setAttribute('data-left-handed', String(enabled));
+          return { settings: { ...state.settings, leftHanded: enabled } };
         }),
 
       setOnboarded: (onboarded: boolean) =>

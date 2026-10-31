@@ -35,7 +35,7 @@ export const Glossary: React.FC = () => {
 
   return (
     <AppShell lang={isUrdu ? 'ur' : 'en'}>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-12 w-full">
+      <div className="max-w-[var(--content-desktop-max)] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-12 w-full">
         {/* Banner */}
         <div className="bg-gradient-to-br from-amber-900 via-amber-800 to-amber-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl">
           <div className="space-y-3">

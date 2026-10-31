@@ -48,7 +48,7 @@ export const Circle: React.FC = () => {
 
   return (
     <AppShell lang={progressData?.lang || 'en'}>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-12 w-full">
+      <div className="max-w-[var(--content-desktop-max)] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-12 w-full">
       {/* Demo Notice Banner if opened directly */}
       {isDemo && (
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-800 flex items-center justify-between gap-3">

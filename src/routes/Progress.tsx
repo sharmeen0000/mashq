@@ -43,7 +43,7 @@ export const Progress: React.FC = () => {
 
   return (
     <AppShell lang={isUrdu ? 'ur' : 'en'}>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-12 w-full">
+      <div className="max-w-[var(--content-desktop-max)] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-12 w-full">
       {/* Top Banner / Celebration */}
       <div className="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
         <div className="relative z-10 space-y-4">

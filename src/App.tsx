@@ -34,7 +34,10 @@ const App: React.FC = () => {
     document.documentElement.dir = settings.lang === 'ur' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-text-size', settings.textSize);
     document.documentElement.setAttribute('data-contrast', settings.contrast);
-  }, [settings.lang, settings.textSize, settings.contrast]);
+    document.documentElement.setAttribute('data-theme', settings.theme || 'day');
+    document.documentElement.setAttribute('data-senior-mode', String(!!settings.seniorMode));
+    document.documentElement.setAttribute('data-left-handed', String(!!settings.leftHanded));
+  }, [settings.lang, settings.textSize, settings.contrast, settings.theme, settings.seniorMode, settings.leftHanded]);
 
   return (
     <BrowserRouter>

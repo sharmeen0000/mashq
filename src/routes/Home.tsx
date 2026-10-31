@@ -1,11 +1,17 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import { useStore } from '../store/useStore';
 import AppShell from '../components/layout/AppShell';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';
+import ConfidenceRing from '../components/ui/ConfidenceRing';
+import {
+  VideoCallHero,
+  ShieldSafety,
+  PhoneMockup,
+  CalendarReminder,
+} from '../components/illustrations';
 import {
   Video,
   CreditCard,
@@ -15,24 +21,20 @@ import {
   Clock,
   Share2,
   Sparkles,
-  Award,
+  BookOpen,
+  Printer,
+  LifeBuoy,
 } from 'lucide-react';
 
 export const Home: React.FC = () => {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const { settings, progress } = useStore();
 
   const isUrdu = settings.lang === 'ur';
-
-  // Greeting
-  const greeting = settings.name
-    ? t('home.greeting', { name: settings.name })
-    : t('home.greetingGuest');
+  const learnerName = settings.name?.trim() || (isUrdu ? 'امی جان' : 'Mrs. Nasreen');
 
   // Determine single recommended mission based on goals & progress
   const getRecommendedMission = () => {
-    // 1. If 'connect' goal chosen and chatly-join-call not comfortable
     if (settings.goals.includes('connect') && progress['chatly-join-call']?.status !== 'comfortable') {
       return {
         id: 'chatly-join-call',
@@ -43,11 +45,11 @@ export const Home: React.FC = () => {
         minutes: 4,
         goalText: isUrdu ? 'بچوں سے بات چیت' : 'See Grandchildren',
         icon: <Video className="w-8 h-8 text-primary-700" />,
+        illustration: <VideoCallHero size={110} />,
         simulator: 'Chatly',
       };
     }
 
-    // 2. If 'safety' goal chosen and scam-spot not comfortable
     if (settings.goals.includes('safety') && progress['scam-spot']?.status !== 'comfortable') {
       return {
         id: 'scam-spot',
@@ -58,11 +60,11 @@ export const Home: React.FC = () => {
         minutes: 5,
         goalText: isUrdu ? 'فراڈ سے بچاؤ' : 'Avoid Scams',
         icon: <ShieldAlert className="w-8 h-8 text-primary-700" />,
+        illustration: <ShieldSafety size={110} />,
         simulator: 'Scam Lab',
       };
     }
 
-    // 3. If 'money' goal chosen or default
     return {
       id: 'bank-send-money',
       title: isUrdu ? 'پیسے محفوظ طریقے سے بھیجیں' : 'Send money safely',
@@ -72,245 +74,234 @@ export const Home: React.FC = () => {
       minutes: 5,
       goalText: isUrdu ? 'محفوظ ادائیگیاں' : 'Safe Money',
       icon: <CreditCard className="w-8 h-8 text-primary-700" />,
+      illustration: <PhoneMockup size={110} />,
       simulator: 'SafeBank',
     };
   };
 
   const recommended = getRecommendedMission();
 
-  // Confidence / progress overview count
+  // Progress metrics calculation
+  const totalMissions = 3;
   const completedMissions = Object.values(progress).filter(
-    (p) => p.status === 'comfortable'
+    (p) => p.status === 'comfortable' || (p.confidenceAfter ?? 0) >= 4
   ).length;
+  const overallConfidencePercent = Math.round((completedMissions / totalMissions) * 100);
 
   return (
     <AppShell lang={settings.lang}>
-      <div className="max-w-[var(--content-max)] mx-auto p-4 sm:p-6 space-y-8">
-        {/* Warm Personal Greeting */}
-        <section aria-labelledby="greeting-heading" className="space-y-2 pt-2">
-          <div className="flex items-center justify-between gap-4">
+      <div className="max-w-[var(--content-desktop-max)] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 w-full">
+        {/* Warm Personal Greeting + Saathi Welcome */}
+        <section aria-labelledby="greeting-heading" className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 id="greeting-heading" className="text-3xl sm:text-4xl font-bold text-primary-700 font-urdu">
-                {greeting}
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{isUrdu ? 'مشق محفوظ اسٹوڈیو' : 'Mashq Safe Practice Studio'}</span>
+              </div>
+              <h1
+                id="greeting-heading"
+                className="text-2xl sm:text-4xl font-black text-text tracking-tight font-nastaliq"
+              >
+                {isUrdu ? `السلام علیکم، ${learnerName}` : `Assalam-o-Alaikum, ${learnerName}`}
               </h1>
-              <p className="text-text-muted text-base sm:text-lg">
-                {isUrdu
-                  ? 'آج آپ کس چیز کی مشق کرنا پسند کریں گے؟'
-                  : 'What would you like to practise today? Everything here is risk-free.'}
+              {/* Saathi Voice line */}
+              <p className="text-text-muted text-sm sm:text-base mt-1 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span>
+                  {isUrdu
+                    ? 'ساتھی آپ کے ساتھ ہے۔ کوئی جلدی نہیں، آج آپ کس چیز کی مشق کرنا چاہیں گی؟'
+                    : "I'm right here with you. There is no hurry. What would you like to practise today?"}
+                </span>
               </p>
             </div>
-            <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-2xl shadow-1">
-              {settings.name ? settings.name.charAt(0).toUpperCase() : 'M'}
+
+            {/* Streak-free gentle encouragement */}
+            <div className="bg-surface border border-border p-3 rounded-2xl shadow-1 flex items-center gap-3 shrink-0 self-start sm:self-auto">
+              <CalendarReminder size={44} />
+              <div className="text-xs">
+                <span className="font-bold text-text block">
+                  {isUrdu ? 'اس ہفتے آپ نے مشق کی' : 'Practised this week'}
+                </span>
+                <span className="text-text-muted">
+                  {isUrdu ? 'ہر کوشش آپ کو آزاد بناتی ہے' : 'Every try builds independence'}
+                </span>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ONE Recommended Mission Card (F2 Core) */}
-        <section aria-labelledby="today-heading" className="space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-accent-500" />
-              {t('home.todayPractice')}
-            </span>
-            <Badge variant="primary">{recommended.simulator}</Badge>
-          </div>
+        {/* Bento Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          {/* Main Hero Card: Continue Practising (Spans 2 cols on md/lg) */}
+          <section className="md:col-span-2 lg:col-span-3 bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800 text-white rounded-3xl p-6 sm:p-8 shadow-2 relative overflow-hidden flex flex-col justify-between">
+            <div className="relative z-10 flex flex-col sm:flex-row items-start justify-between gap-6">
+              <div className="space-y-3 max-w-lg">
+                <div className="flex items-center gap-2">
+                  <Badge variant="practice">{recommended.goalText}</Badge>
+                  <span className="text-primary-100 text-xs font-semibold flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{recommended.minutes} {isUrdu ? 'منٹ' : 'mins'}</span>
+                  </span>
+                </div>
 
-          <Card
-            variant="default"
-            className="border-2 border-primary-600 bg-surface shadow-2 p-6 sm:p-7 space-y-5"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-3.5 rounded-lg bg-primary-100 flex-shrink-0">
-                {recommended.icon}
-              </div>
-              <div className="space-y-1.5 flex-1">
-                <h2 id="today-heading" className="text-2xl font-bold text-text">
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                   {recommended.title}
                 </h2>
-                <p className="text-text-muted text-base sm:text-lg leading-relaxed">
+
+                <p className="text-primary-100 text-sm sm:text-base leading-relaxed">
                   {recommended.benefit}
                 </p>
               </div>
+
+              {/* Original Flat SVG Illustration */}
+              <div className="shrink-0 bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/20 hidden sm:block">
+                {recommended.illustration}
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border">
-              <div className="flex items-center gap-2 text-sm font-semibold text-text-muted">
-                <Clock className="w-4 h-4" />
-                <span>{t('home.estMinutes', { min: recommended.minutes })}</span>
-              </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-pill bg-surface-alt text-text-muted">
-                {t('home.whyThis', { goal: recommended.goalText })}
+            <div className="relative z-10 pt-6 mt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs text-primary-200">
+                {isUrdu
+                  ? 'مشق موڈ: نہ کوئی حقیقی پیسے جائیں گے، نہ کوئی غلطی نقصان دہ ہوگی۔'
+                  : 'Practice mode: 100% risk-free. No real money or calls.'}
               </span>
+
+              <Button
+                variant="accent"
+                size="large"
+                onClick={() => navigate(`/mission/${recommended.id}`)}
+                className="flex items-center justify-center gap-2 px-8 text-neutral-900"
+              >
+                <span>{isUrdu ? 'مشق شروع کریں' : 'Start Practice'}</span>
+                {isUrdu ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
+              </Button>
             </div>
+          </section>
 
-            <Button
-              variant="primary"
-              fullWidth
-              size="large"
-              onClick={() => navigate(`/mission/${recommended.id}`)}
-              className="text-lg"
-            >
-              <span>{t('home.startBtn')}</span>
-              {isUrdu ? <ArrowLeft className="w-6 h-6" /> : <ArrowRight className="w-6 h-6" />}
-            </Button>
-          </Card>
-        </section>
-
-        {/* Confidence & Skills Progress Card */}
-        <section aria-labelledby="progress-heading" className="space-y-3">
-          <h2 id="progress-heading" className="text-xl font-bold text-text">
-            {t('home.confidenceHeading')}
-          </h2>
-
-          <Card variant="subtle" className="p-5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-accent-100 flex items-center justify-center text-accent-500 flex-shrink-0">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="font-bold text-lg text-text">
-                  {completedMissions > 0
-                    ? isUrdu
-                      ? `${completedMissions} مہارتیں مکمل ہو چکی ہیں`
-                      : `${completedMissions} practice areas mastered`
-                    : isUrdu
-                      ? 'پہلی مشق شروع کریں'
-                      : 'Ready for your first practice'}
-                </p>
-                <p className="text-text-muted text-sm">
-                  {isUrdu
-                    ? 'کوئی جلدی نہیں، جتنی بار چاہیں دہرائیں۔'
-                    : 'Track your before & after comfort without pressure.'}
-                </p>
-              </div>
-            </div>
-
+          {/* Bento Card 2: Confidence Ring Summary */}
+          <Card className="p-6 rounded-3xl border border-border bg-surface shadow-1 flex flex-col items-center justify-center text-center space-y-3">
+            <h3 className="font-bold text-text text-base">
+              {isUrdu ? 'آپ کا اعتماد' : 'Overall Confidence'}
+            </h3>
+            <ConfidenceRing
+              value={overallConfidencePercent}
+              size={110}
+              label={isUrdu ? 'مکمل' : 'Ready'}
+              sublabel={isUrdu ? 'اطمینان' : 'Calm'}
+            />
+            <p className="text-xs text-text-muted mt-1">
+              {isUrdu
+                ? `${completedMissions} میں سے ${totalMissions} مہارتیں مکمل`
+                : `${completedMissions} of ${totalMissions} missions comfortable`}
+            </p>
             <Link
               to="/progress"
-              className="min-h-[48px] px-4 py-2 rounded-md font-bold text-sm bg-surface text-primary-700 border border-border hover:bg-surface-alt flex items-center gap-1.5 transition-colors"
+              className="text-xs font-bold text-primary-700 hover:underline flex items-center gap-1 pt-1"
             >
-              <span>{t('common.progress')}</span>
+              <span>{isUrdu ? 'تفصیل دیکھیں' : 'View Journey'}</span>
+              {isUrdu ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+            </Link>
+          </Card>
+
+          {/* Bento Card 3: All Pathways Library */}
+          <Card className="p-5 sm:p-6 rounded-3xl border border-border bg-surface hover:border-primary-600 transition-all shadow-1 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <h3 className="font-bold text-text text-lg">
+                {isUrdu ? 'تمام مشقوں کا کتب خانہ' : 'Practise Library'}
+              </h3>
+              <p className="text-xs text-text-muted">
+                {isUrdu
+                  ? 'ویڈیو کالز، بینکنگ، اور آن لائن فارمز کی مکمل فہرست۔'
+                  : 'Browse all rehearsal modules across Connect, Money, and Safety.'}
+              </p>
+            </div>
+            <Link
+              to="/paths"
+              className="text-sm font-bold text-primary-700 hover:text-primary-800 flex items-center gap-1 pt-2"
+            >
+              <span>{isUrdu ? 'سب دیکھیں' : 'Explore All'}</span>
               {isUrdu ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
             </Link>
           </Card>
-        </section>
 
-        {/* Quick Links / Pathways */}
-        <section aria-labelledby="paths-heading" className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 id="paths-heading" className="text-xl font-bold text-text">
-              {t('home.explorePaths')}
-            </h2>
-            <Link to="/paths" className="text-sm font-bold text-primary-700 hover:underline">
-              {t('common.paths')}
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <Link
-              to="/paths"
-              className="p-4 rounded-lg border-2 border-border bg-surface hover:border-primary-600 transition-all flex items-center gap-3 shadow-1"
-            >
-              <div className="p-2.5 rounded-md bg-primary-100 text-primary-700">
-                <Video className="w-6 h-6" />
+          {/* Bento Card 4: Family Circle */}
+          <Card className="p-5 sm:p-6 rounded-3xl border border-border bg-surface hover:border-primary-600 transition-all shadow-1 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+                <Share2 className="w-5 h-5" />
               </div>
-              <div>
-                <span className="font-bold block text-text">
-                  {isUrdu ? 'رابطہ (Chatly)' : 'Connect (Chatly)'}
-                </span>
-                <span className="text-xs text-text-muted">
-                  {isUrdu ? 'ویڈیو کال اور پیغامات' : 'Video calls & audio'}
-                </span>
-              </div>
-            </Link>
-
-            <Link
-              to="/paths"
-              className="p-4 rounded-lg border-2 border-border bg-surface hover:border-primary-600 transition-all flex items-center gap-3 shadow-1"
-            >
-              <div className="p-2.5 rounded-md bg-amber-100 text-warning">
-                <CreditCard className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="font-bold block text-text">
-                  {isUrdu ? 'بینکنگ (SafeBank)' : 'Money (SafeBank)'}
-                </span>
-                <span className="text-xs text-text-muted">
-                  {isUrdu ? 'رقم بھیجنا اور بلز' : 'Transfers & utility bills'}
-                </span>
-              </div>
-            </Link>
-
-            <Link
-              to="/paths"
-              className="p-4 rounded-lg border-2 border-border bg-surface hover:border-primary-600 transition-all flex items-center gap-3 shadow-1"
-            >
-              <div className="p-2.5 rounded-md bg-rose-100 text-danger">
-                <ShieldAlert className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="font-bold block text-text">
-                  {isUrdu ? 'حفاظت (Scam Lab)' : 'Safety (Scam Lab)'}
-                </span>
-                <span className="text-xs text-text-muted">
-                  {isUrdu ? 'جعلی پیغامات اور کالز' : 'SMS & call red flags'}
-                </span>
-              </div>
-            </Link>
-          </div>
-        </section>
-
-        {/* Family Circle & I'm Stuck Assistance */}
-        <section aria-labelledby="family-heading" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Card variant="practice" className="p-5 flex flex-col justify-between gap-4">
-            <div className="flex items-center gap-3 text-start">
-              <div className="p-3 rounded-full bg-accent-500/20 text-accent-500 flex-shrink-0">
-                <Share2 className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 id="family-heading" className="font-bold text-base text-practice-fg">
-                  {t('common.circle')}
-                </h3>
-                <p className="text-xs sm:text-sm text-practice-fg/90">
-                  {t('home.familyNotice')}
-                </p>
-              </div>
+              <h3 className="font-bold text-text text-lg">
+                {isUrdu ? 'اہل خانہ کا دائرہ' : 'Family Circle'}
+              </h3>
+              <p className="text-xs text-text-muted">
+                {isUrdu
+                  ? 'بغیر سرور کے محفوظ لنک یا کیو آر کوڈ کے ذریعے پیش رفت شیئر کریں۔'
+                  : 'Share practice snapshots with Hamza via private offline QR / link.'}
+              </p>
             </div>
-
             <Link
-              to="/progress"
-              className="min-h-[48px] px-5 py-2.5 rounded-md bg-surface text-practice-fg font-bold text-sm border border-accent-500 hover:bg-surface-alt transition-colors shadow-1 text-center"
+              to="/circle"
+              className="text-sm font-bold text-primary-700 hover:text-primary-800 flex items-center gap-1 pt-2"
             >
-              {isUrdu ? 'شیئر کارڈ اور پیش رفت' : 'View Progress & Share Card'}
+              <span>{isUrdu ? 'فیملی کارڈ' : 'Open Family View'}</span>
+              {isUrdu ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
             </Link>
           </Card>
 
-          <Card className="p-5 border-2 border-rose-200 bg-rose-50/50 flex flex-col justify-between gap-4">
-            <div className="flex items-center gap-3 text-start">
-              <div className="p-3 rounded-full bg-rose-100 text-rose-700 flex-shrink-0">
-                <Sparkles className="w-6 h-6" />
+          {/* Bento Card 5: I'm Stuck Assistant */}
+          <Card className="p-5 sm:p-6 rounded-3xl border-2 border-rose-300 bg-rose-50/50 dark:bg-rose-950/20 hover:border-rose-400 transition-all shadow-1 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                <LifeBuoy className="w-5 h-5" />
               </div>
-              <div>
-                <h3 className="font-bold text-base text-neutral-900">
-                  {isUrdu ? 'میں کہیں اٹک گئی ہوں!' : "I'm Stuck on Real Phone"}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600">
-                  {isUrdu
-                    ? 'اصلی ایپ میں پریشانی؟ ایک کلک میں اپنے بچوں کے لیے رہنمائی کارڈ بنائیں۔'
-                    : 'Stuck in WhatsApp or banking? Generate an empathy card for family.'}
-                </p>
-              </div>
+              <h3 className="font-bold text-text text-lg">
+                {isUrdu ? 'میں کہیں اٹک گئی ہوں!' : "I'm Stuck on Real Phone"}
+              </h3>
+              <p className="text-xs text-text-muted">
+                {isUrdu
+                  ? 'اصلی ایپ میں مشکل ہو تو 2 کلکس میں مدد کا کارڈ بنائیں۔'
+                  : 'Generate a calm empathy card so children guide you without grabbing the phone.'}
+              </p>
             </div>
-
             <Link
               to="/stuck"
-              className="min-h-[48px] px-5 py-2.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors shadow-1 text-center flex items-center justify-center gap-1.5"
+              className="text-sm font-bold text-rose-700 hover:text-rose-800 flex items-center gap-1 pt-2"
             >
-              <span>{isUrdu ? 'مدد کا کارڈ بنائیں' : "Get Help (I'm Stuck)"}</span>
+              <span>{isUrdu ? 'مدد کا کارڈ بنائیں' : 'Get Help Card'}</span>
               {isUrdu ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
             </Link>
           </Card>
-        </section>
+
+          {/* Bento Card 6: Plain Language Glossary & Bedside Cheat Sheet */}
+          <Card className="p-5 sm:p-6 rounded-3xl border border-border bg-surface hover:border-primary-600 transition-all shadow-1 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                <Printer className="w-5 h-5" />
+              </div>
+              <h3 className="font-bold text-text text-lg">
+                {isUrdu ? 'پرنٹ کارڈ اور لغت' : 'Cheat Sheet & Glossary'}
+              </h3>
+              <p className="text-xs text-text-muted">
+                {isUrdu
+                  ? 'تکیے کے پاس رکھنے کے لیے پرنٹ چِٹ اور تکنیکی الفاظ کے آسان معنی۔'
+                  : 'Print a 1-page reminder for your bedside table + jargon analogies.'}
+              </p>
+            </div>
+            <div className="flex items-center gap-4 pt-2 text-sm font-bold">
+              <Link to="/cards" className="text-primary-700 hover:underline">
+                {isUrdu ? 'پرنٹ کریں' : 'Cheat Sheet'}
+              </Link>
+              <span className="text-border">•</span>
+              <Link to="/glossary" className="text-primary-700 hover:underline">
+                {isUrdu ? 'آسان لغت' : 'Glossary'}
+              </Link>
+            </div>
+          </Card>
+        </div>
       </div>
     </AppShell>
   );
