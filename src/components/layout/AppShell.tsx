@@ -1,8 +1,11 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStore } from '../../store/useStore';
+import { useAssistant } from '../../assistant/useAssistant';
 import PracticeRibbon from './PracticeRibbon';
 import CalmButton from './CalmButton';
+import SaathiButton from '../saathi/SaathiButton';
+import SaathiSheet from '../saathi/SaathiSheet';
 import {
   Home,
   BookOpen,
@@ -35,6 +38,9 @@ export const AppShell: React.FC<AppShellProps> = ({
   const isUrdu = (lang || settings.lang) === 'ur';
   const isSenior = !!settings.seniorMode;
   const isLeftHanded = !!settings.leftHanded;
+
+  // Saathi Assistant Controller
+  const assistant = useAssistant();
 
   // Global Keyboard Navigation Shortcuts
   useEffect(() => {
@@ -347,6 +353,21 @@ export const AppShell: React.FC<AppShellProps> = ({
           </div>
         </nav>
       )}
+
+      {/* Always-Available Saathi Assistant Trigger & Panel */}
+      <SaathiButton
+        onClick={() => assistant.setIsOpen(!assistant.isOpen)}
+        hasNotification={!!assistant.proactiveNotification}
+      />
+
+      <SaathiSheet
+        isOpen={assistant.isOpen}
+        onClose={() => assistant.setIsOpen(false)}
+        messages={assistant.messages}
+        isTyping={assistant.isTyping}
+        onSendMessage={assistant.sendMessage}
+        context={assistant.currentContext}
+      />
     </div>
   );
 };
