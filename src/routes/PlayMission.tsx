@@ -17,6 +17,8 @@ import useVoice from '../hooks/useVoice';
 import ChatlySimulator from '../simulators/chatly/ChatlySimulator';
 import SafeBankSimulator from '../simulators/safebank/SafeBankSimulator';
 import ScamLabSimulator from '../simulators/scamlab/ScamLabSimulator';
+import useWakeLock from '../hooks/useWakeLock';
+import haptics from '../utils/haptics';
 
 export const PlayMission: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -44,6 +46,9 @@ export const PlayMission: React.FC = () => {
   const currentStep = engine.getCurrentStep();
   const { speak, stop: stopVoice, isPlaying, currentSentenceIndex } = useVoice('mission');
 
+  // Keep screen awake while senior is practicing to avoid screen dimming
+  useWakeLock(true);
+
   // Auto-read instruction on step advance if voice is enabled
   React.useEffect(() => {
     if (settings.voiceOn && currentStep) {
@@ -57,15 +62,18 @@ export const PlayMission: React.FC = () => {
 
   const handleSimulatorEvent = useCallback(
     (evt: SimEvent) => {
+      haptics.tap();
       setRedirectMessage(undefined);
       const res = engine.handleEvent(evt);
 
       if (res.type === 'completed') {
+        haptics.success();
         navigate(`/done/${mission?.id}`);
         return;
       }
 
       if (res.type === 'advance') {
+        haptics.success();
         setStepIndex(engine.getStepIndex());
         setHintLevel(engine.getHintLevel());
         setAwaitingRepeat(engine.isAwaitingRepeat());
@@ -73,6 +81,7 @@ export const PlayMission: React.FC = () => {
       } else if (res.type === 'redirect') {
         setRedirectMessage(res.message);
       } else if (res.type === 'trapTriggered') {
+        haptics.warning();
         setActiveTrap(res.trap || null);
         setMobileCoachOpen(true); // Open sheet on mobile for safety moments
       }

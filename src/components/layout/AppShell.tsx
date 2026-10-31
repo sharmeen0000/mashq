@@ -6,6 +6,7 @@ import PracticeRibbon from './PracticeRibbon';
 import CalmButton from './CalmButton';
 import SaathiButton from '../saathi/SaathiButton';
 import SaathiSheet from '../saathi/SaathiSheet';
+import InstallBanner from '../pwa/InstallBanner';
 import {
   Home,
   BookOpen,
@@ -314,6 +315,9 @@ export const AppShell: React.FC<AppShellProps> = ({
               </div>
             </div>
           </header>
+
+          {/* Optional Install Banner on PWA supported devices */}
+          {!isMissionPlaying && <InstallBanner />}
 
           {/* Main Content Render */}
           <main id="main-content" className="flex-1 flex flex-col focus:outline-none pb-24 sm:pb-8">

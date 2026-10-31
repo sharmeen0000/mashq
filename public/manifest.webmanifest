@@ -1,0 +1,21 @@
+{
+  "name": "Mashq (مشق) — Digital Practice Studio",
+  "short_name": "Mashq",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#0B5D4B",
+  "orientation": "any",
+  "description": "Safe rehearsal studio for everyday digital tasks in Urdu and English",
+  "lang": "ur",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "48x48 72x72 96x96 128x128 192x192 256x256 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "utilities"]
+}

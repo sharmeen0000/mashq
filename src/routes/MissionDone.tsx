@@ -7,6 +7,8 @@ import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import ConfidenceCheck from '../components/mission/ConfidenceCheck';
 import TeachBack from '../components/mission/TeachBack';
+import { shareContent } from '../utils/share';
+import haptics from '../utils/haptics';
 import {
   Award,
   CheckCircle2,
@@ -27,6 +29,30 @@ export const MissionDone: React.FC = () => {
   const initialAfter = currentProg?.confidenceAfter || 4;
 
   const [afterConfidence, setAfterConfidence] = useState<1 | 2 | 3 | 4 | 5>(initialAfter);
+  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+
+  const handleShareWithFamily = async () => {
+    haptics.tap();
+    const res = await shareContent({
+      title: isUrdu ? 'مشق — کامیابی کا شیئر' : 'Mashq — Practice Achievement',
+      text: isUrdu
+        ? `میں نے ابھی مشق ایپ پر "${mission?.title.ur}" کی محفوظ پریکٹس مکمل کر لی ہے!`
+        : `I just successfully practiced "${mission?.title.en}" on Mashq!`,
+      url: window.location.origin + `/circle?completed=${mission?.id}`,
+    });
+    if (res.shared) {
+      haptics.success();
+      setShareFeedback(
+        res.method === 'native'
+          ? isUrdu
+            ? 'اہل خانہ کو بھیج دیا گیا!'
+            : 'Shared with family!'
+          : isUrdu
+          ? 'پیغام کاپی ہو گیا! واٹس ایپ پر پیسٹ کر سکتے ہیں۔'
+          : 'Copied link! You can paste in Chatly or WhatsApp.'
+      );
+    }
+  };
 
   if (!mission) {
     return (
@@ -134,27 +160,36 @@ export const MissionDone: React.FC = () => {
         <TeachBack teachBack={mission.teachBack} lang={settings.lang} />
 
         {/* Navigation & Action Buttons */}
-        <div className="pt-2 flex flex-col sm:flex-row gap-3">
-          <Button
-            variant="primary"
-            fullWidth
-            size="large"
-            onClick={() => navigate('/')}
-            className="text-lg"
-          >
-            <span>{isUrdu ? 'مرکزی صفحے پر جائیں' : 'Back to Home'}</span>
-            {isUrdu ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
-          </Button>
+        <div className="pt-2 space-y-3">
+          {shareFeedback && (
+            <div className="p-3 bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200 rounded-xl font-bold text-center animate-in fade-in">
+              {shareFeedback}
+            </div>
+          )}
 
-          <Button
-            variant="secondary"
-            fullWidth
-            onClick={() => navigate('/progress')}
-            className="text-lg"
-          >
-            <Share2 className="w-5 h-5" />
-            <span>{isUrdu ? 'پیشرفت دیکھیں یا شیئر کریں' : 'View or Share Progress'}</span>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button
+              variant="primary"
+              fullWidth
+              size="large"
+              onClick={() => navigate('/')}
+              className="text-lg"
+            >
+              <span>{isUrdu ? 'مرکزی صفحے پر جائیں' : 'Back to Home'}</span>
+              {isUrdu ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
+            </Button>
+
+            <Button
+              variant="secondary"
+              fullWidth
+              size="large"
+              onClick={handleShareWithFamily}
+              className="text-lg flex items-center justify-center gap-2"
+            >
+              <Share2 className="w-5 h-5" />
+              <span>{isUrdu ? 'اہل خانہ کو شیئر کریں' : 'Share with Family'}</span>
+            </Button>
+          </div>
         </div>
       </div>
     </AppShell>
