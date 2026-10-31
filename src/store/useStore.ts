@@ -32,6 +32,7 @@ export const useStore = create<AppState>()(
     (set) => ({
       settings: defaultSettings,
       progress: {},
+      badges: [],
       player: defaultPlayer,
 
       updateSettings: (newSettings) =>
@@ -194,23 +195,51 @@ export const useStore = create<AppState>()(
             hintsUsed: { nudge: 0, highlight: 0, show: 0 },
             stepsNeedingSupport: [],
           };
-          return {
-            progress: {
-              ...state.progress,
-              [missionId]: {
-                ...current,
-                status: 'comfortable',
-                attempts: current.attempts + 1,
-                lastPracticed: new Date().toISOString().split('T')[0],
-              },
+
+          const newProgress = {
+            ...state.progress,
+            [missionId]: {
+              ...current,
+              status: 'comfortable' as const,
+              attempts: current.attempts + 1,
+              lastPracticed: new Date().toISOString().split('T')[0],
             },
           };
+
+          // Evaluate comfort badges earned
+          const currentBadges = new Set(state.badges || []);
+          currentBadges.add('first_practice');
+
+          if (missionId === 'chatly-join-call') currentBadges.add('video_champion');
+          if (missionId === 'bank-send-money') currentBadges.add('safe_banker');
+          if (missionId === 'scam-spot') currentBadges.add('scam_shield');
+          if (missionId === 'mehfil-privacy-check') currentBadges.add('privacy_pro');
+
+          const completedCount = Object.values(newProgress).filter(
+            (p) => p.status === 'comfortable'
+          ).length;
+          if (completedCount >= 3) {
+            currentBadges.add('streak_master');
+          }
+
+          return {
+            progress: newProgress,
+            badges: Array.from(currentBadges),
+          };
         }),
+
+      unlockBadge: (badgeId) =>
+        set((state) => ({
+          badges: state.badges.includes(badgeId)
+            ? state.badges
+            : [...state.badges, badgeId],
+        })),
 
       resetAll: () =>
         set({
           settings: defaultSettings,
           progress: {},
+          badges: [],
           player: defaultPlayer,
         }),
     }),

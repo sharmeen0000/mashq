@@ -7,6 +7,7 @@ import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
 import ShareCardGenerator from '../components/family/ShareCardGenerator';
 import FirstRealTry from '../components/family/FirstRealTry';
+import ComfortBadges from '../components/progress/ComfortBadges';
 import {
   TrendingUp,
   Award,
@@ -134,9 +135,12 @@ export const Progress: React.FC = () => {
 
       {/* Tab 1: Journey */}
       {activeTab === 'journey' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-bold text-neutral-900 text-lg">
+        <div className="space-y-6">
+          {/* Comfort Badges & Milestones */}
+          <ComfortBadges />
+
+          <div className="flex items-center justify-between pt-2">
+            <h2 className="font-bold text-neutral-900 dark:text-neutral-100 text-lg">
               {isUrdu ? 'تمام مشقوں کا ریکارڈ' : 'Practiced Tasks & Confidence'}
             </h2>
             <Link

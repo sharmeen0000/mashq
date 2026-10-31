@@ -12,6 +12,9 @@ import {
   PhoneMockup,
   CalendarReminder,
 } from '../components/illustrations';
+import { getDailyPlan } from '../engine/dailyPlanner';
+import MemoryCheckCard from '../components/home/MemoryCheckCard';
+import { missions } from '../data/missions';
 import {
   Video,
   CreditCard,
@@ -33,56 +36,43 @@ export const Home: React.FC = () => {
   const isUrdu = settings.lang === 'ur';
   const learnerName = settings.name?.trim() || (isUrdu ? 'امی جان' : 'Mrs. Nasreen');
 
-  // Determine single recommended mission based on goals & progress
-  const getRecommendedMission = () => {
-    if (settings.goals.includes('connect') && progress['chatly-join-call']?.status !== 'comfortable') {
-      return {
-        id: 'chatly-join-call',
-        title: isUrdu ? 'فیملی ویڈیو کال میں شامل ہوں' : 'Join a family video call',
-        benefit: isUrdu
-          ? 'بچوں کے ساتھ ویڈیو پر چہرہ دیکھ کر بات کرنے کا طریقہ سیکھیں۔'
-          : 'Rehearse joining a call, unmuting, and turning your camera on without stress.',
-        minutes: 4,
-        goalText: isUrdu ? 'بچوں سے بات چیت' : 'See Grandchildren',
-        icon: <Video className="w-8 h-8 text-primary-700" />,
-        illustration: <VideoCallHero size={110} />,
-        simulator: 'Chatly',
-      };
-    }
+  // Daily 5-minute intelligent practice plan
+  const dailyPlan = getDailyPlan(progress);
+  const plannedMission = missions[dailyPlan.missionId] || missions['chatly-join-call'];
 
-    if (settings.goals.includes('safety') && progress['scam-spot']?.status !== 'comfortable') {
-      return {
-        id: 'scam-spot',
-        title: isUrdu ? 'فون اور میسج کے فراڈ کو پہچانیں' : 'Spot the scam & fraud',
-        benefit: isUrdu
-          ? 'مشکوک پیغامات اور جعلی بینک کالز کے 4 بڑے اشارے تلاش کریں۔'
-          : 'Find the red flags in urgent SMS, fake lottery prizes, and OTP requests.',
-        minutes: 5,
-        goalText: isUrdu ? 'فراڈ سے بچاؤ' : 'Avoid Scams',
-        icon: <ShieldAlert className="w-8 h-8 text-primary-700" />,
-        illustration: <ShieldSafety size={110} />,
-        simulator: 'Scam Lab',
-      };
-    }
-
-    return {
-      id: 'bank-send-money',
-      title: isUrdu ? 'پیسے محفوظ طریقے سے بھیجیں' : 'Send money safely',
-      benefit: isUrdu
-        ? 'رقم اور نام کی تسلی کرنا اور او ٹی پی فراڈ کال سے بچنا سیکھیں۔'
-        : 'Review payee details carefully and learn why real banks never ask for OTPs.',
-      minutes: 5,
-      goalText: isUrdu ? 'محفوظ ادائیگیاں' : 'Safe Money',
-      icon: <CreditCard className="w-8 h-8 text-primary-700" />,
-      illustration: <PhoneMockup size={110} />,
-      simulator: 'SafeBank',
-    };
+  const recommended = {
+    id: plannedMission.id,
+    title: isUrdu ? plannedMission.title.ur : plannedMission.title.en,
+    benefit: isUrdu ? dailyPlan.reason.ur : dailyPlan.reason.en,
+    minutes: dailyPlan.estimatedMinutes,
+    goalText: dailyPlan.isReview
+      ? isUrdu
+        ? '3 منٹ کی فوری دہرائی'
+        : '3-Min Refresher'
+      : isUrdu
+      ? 'آج کا تجویز کردہ ہدف'
+      : "Today's Practice",
+    icon:
+      plannedMission.simulator === 'safebank' ? (
+        <CreditCard className="w-8 h-8 text-primary-700" />
+      ) : plannedMission.simulator === 'scamlab' ? (
+        <ShieldAlert className="w-8 h-8 text-primary-700" />
+      ) : (
+        <Video className="w-8 h-8 text-primary-700" />
+      ),
+    illustration:
+      plannedMission.simulator === 'safebank' ? (
+        <PhoneMockup size={110} />
+      ) : plannedMission.simulator === 'scamlab' ? (
+        <ShieldSafety size={110} />
+      ) : (
+        <VideoCallHero size={110} />
+      ),
+    simulator: plannedMission.simulator,
   };
 
-  const recommended = getRecommendedMission();
-
   // Progress metrics calculation
-  const totalMissions = 3;
+  const totalMissions = Object.keys(missions).length;
   const completedMissions = Object.values(progress).filter(
     (p) => p.status === 'comfortable' || (p.confidenceAfter ?? 0) >= 4
   ).length;
@@ -130,6 +120,9 @@ export const Home: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {/* Spaced Practice Memory Check (if applicable) */}
+        <MemoryCheckCard />
 
         {/* Bento Grid Layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">

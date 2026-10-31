@@ -47,6 +47,7 @@ export interface PlayerState {
 export interface AppState {
   settings: UserSettings;
   progress: Record<string, MissionProgress>;
+  badges: string[];
   player: PlayerState;
   
   // Actions
@@ -58,6 +59,7 @@ export interface AppState {
   setSeniorMode: (enabled: boolean) => void;
   setLeftHanded: (enabled: boolean) => void;
   setOnboarded: (onboarded: boolean) => void;
+  unlockBadge: (badgeId: string) => void;
   
   // Progress Actions
   recordConfidenceBefore: (missionId: string, level: 1 | 2 | 3 | 4 | 5) => void;
