@@ -118,3 +118,4 @@ describe('Chatly Simulator & Reactive Characters (Phase P5)', () => {
     expect(lastEvent).toEqual({ type: 'tap', targetId: 'call-mic-btn' });
   });
 });
+
