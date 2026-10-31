@@ -132,5 +132,6 @@ To protect users and provide a genuinely safe sandbox, all simulation behaviors 
 
 ## 8. Final Submitted Commit Hash
 
-- **Final Submission Commit:** `620c59c` *(or subsequent doc commit)*
+- **Final Submission Commit:** `36afa2c`
+- **Git Release Tag:** `v1.0-submission`
 - **Build Timestamp:** 31 October 2026 · Build4Better Hackathon
