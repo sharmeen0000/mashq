@@ -260,9 +260,9 @@ export const Home: React.FC = () => {
           </div>
         </section>
 
-        {/* Family Circle Banner */}
-        <section aria-labelledby="family-heading">
-          <Card variant="practice" className="p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Family Circle & I'm Stuck Assistance */}
+        <section aria-labelledby="family-heading" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <Card variant="practice" className="p-5 flex flex-col justify-between gap-4">
             <div className="flex items-center gap-3 text-start">
               <div className="p-3 rounded-full bg-accent-500/20 text-accent-500 flex-shrink-0">
                 <Share2 className="w-6 h-6" />
@@ -279,9 +279,35 @@ export const Home: React.FC = () => {
 
             <Link
               to="/progress"
-              className="min-h-[48px] px-5 py-2.5 rounded-md bg-surface text-practice-fg font-bold text-sm border border-accent-500 hover:bg-surface-alt transition-colors shadow-1 flex-shrink-0"
+              className="min-h-[48px] px-5 py-2.5 rounded-md bg-surface text-practice-fg font-bold text-sm border border-accent-500 hover:bg-surface-alt transition-colors shadow-1 text-center"
             >
-              {isUrdu ? 'شیئر کارڈ بنائیں' : 'Create Share Link'}
+              {isUrdu ? 'شیئر کارڈ اور پیش رفت' : 'View Progress & Share Card'}
+            </Link>
+          </Card>
+
+          <Card className="p-5 border-2 border-rose-200 bg-rose-50/50 flex flex-col justify-between gap-4">
+            <div className="flex items-center gap-3 text-start">
+              <div className="p-3 rounded-full bg-rose-100 text-rose-700 flex-shrink-0">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-bold text-base text-neutral-900">
+                  {isUrdu ? 'میں کہیں اٹک گئی ہوں!' : "I'm Stuck on Real Phone"}
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600">
+                  {isUrdu
+                    ? 'اصلی ایپ میں پریشانی؟ ایک کلک میں اپنے بچوں کے لیے رہنمائی کارڈ بنائیں۔'
+                    : 'Stuck in WhatsApp or banking? Generate an empathy card for family.'}
+                </p>
+              </div>
+            </div>
+
+            <Link
+              to="/stuck"
+              className="min-h-[48px] px-5 py-2.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors shadow-1 text-center flex items-center justify-center gap-1.5"
+            >
+              <span>{isUrdu ? 'مدد کا کارڈ بنائیں' : "Get Help (I'm Stuck)"}</span>
+              {isUrdu ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
             </Link>
           </Card>
         </section>

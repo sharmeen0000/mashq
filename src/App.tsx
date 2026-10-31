@@ -11,6 +11,9 @@ import KitchenSink from './routes/KitchenSink';
 import MissionIntro from './routes/MissionIntro';
 import PlayMission from './routes/PlayMission';
 import MissionDone from './routes/MissionDone';
+import Progress from './routes/Progress';
+import Circle from './routes/Circle';
+import Stuck from './routes/Stuck';
 
 const RootRedirect: React.FC = () => {
   const { settings } = useStore();
@@ -41,6 +44,9 @@ const App: React.FC = () => {
         <Route path="/mission/:id" element={<MissionIntro />} />
         <Route path="/play/:id" element={<PlayMission />} />
         <Route path="/done/:id" element={<MissionDone />} />
+        <Route path="/progress" element={<Progress />} />
+        <Route path="/circle" element={<Circle />} />
+        <Route path="/stuck" element={<Stuck />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/about" element={<About />} />
         <Route path="/kitchen-sink" element={<KitchenSink />} />
