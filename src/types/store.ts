@@ -60,3 +60,4 @@ export interface AppState {
   completeMission: (missionId: string) => void;
   resetAll: () => void;
 }
+

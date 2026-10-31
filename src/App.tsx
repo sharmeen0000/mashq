@@ -8,6 +8,9 @@ import Paths from './routes/Paths';
 import Settings from './routes/Settings';
 import About from './routes/About';
 import KitchenSink from './routes/KitchenSink';
+import MissionIntro from './routes/MissionIntro';
+import PlayMission from './routes/PlayMission';
+import MissionDone from './routes/MissionDone';
 
 const RootRedirect: React.FC = () => {
   const { settings } = useStore();
@@ -20,7 +23,6 @@ const RootRedirect: React.FC = () => {
 const App: React.FC = () => {
   const { settings } = useStore();
 
-  // Keep HTML attributes in sync with stored user settings on boot
   useEffect(() => {
     i18n.changeLanguage(settings.lang);
     document.documentElement.lang = settings.lang;
@@ -36,10 +38,12 @@ const App: React.FC = () => {
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/home" element={<Home />} />
         <Route path="/paths" element={<Paths />} />
+        <Route path="/mission/:id" element={<MissionIntro />} />
+        <Route path="/play/:id" element={<PlayMission />} />
+        <Route path="/done/:id" element={<MissionDone />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/about" element={<About />} />
         <Route path="/kitchen-sink" element={<KitchenSink />} />
-        {/* Fallback to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

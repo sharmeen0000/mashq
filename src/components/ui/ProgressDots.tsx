@@ -40,3 +40,4 @@ export const ProgressDots: React.FC<ProgressDotsProps> = ({
 };
 
 export default ProgressDots;
+

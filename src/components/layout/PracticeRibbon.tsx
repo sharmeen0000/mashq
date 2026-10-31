@@ -26,3 +26,4 @@ export const PracticeRibbon: React.FC<PracticeRibbonProps> = ({
 };
 
 export default PracticeRibbon;
+
