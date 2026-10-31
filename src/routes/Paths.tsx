@@ -4,14 +4,14 @@ import { useStore } from '../store/useStore';
 import AppShell from '../components/layout/AppShell';
 import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
-import { Video, CreditCard, ShieldAlert, ArrowRight, ArrowLeft, Clock, Search, Sparkles } from 'lucide-react';
-import { VideoCallHero, ShieldSafety, PhoneMockup } from '../components/illustrations';
+import { Video, CreditCard, ShieldAlert, ArrowRight, ArrowLeft, Clock, Search, Sparkles, Users, FileText } from 'lucide-react';
+import { VideoCallHero, ShieldSafety, PhoneMockup, FamilyCircleHero, LightbulbIdea } from '../components/illustrations';
 
 export const Paths: React.FC = () => {
   const { settings, progress } = useStore();
   const isUrdu = settings.lang === 'ur';
 
-  const [activeFilter, setActiveFilter] = useState<'all' | 'connect' | 'money' | 'safety'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'connect' | 'money' | 'safety' | 'social' | 'forms'>('all');
   const [search, setSearch] = useState('');
 
   const allMissions = [
@@ -54,6 +54,45 @@ export const Paths: React.FC = () => {
       icon: <ShieldAlert className="w-6 h-6 text-primary-700" />,
       illustration: <ShieldSafety size={60} />,
     },
+    {
+      id: 'mehfil-privacy-check',
+      path: 'social',
+      title: isUrdu ? 'پوسٹ دیکھنے والے: صرف خاندان منتخب کریں' : 'Set post audience to family only',
+      benefit: isUrdu
+        ? 'گھریلو تصاویر کو محفوظ رکھنا اور پرائیویسی سیٹنگ کی مشق۔'
+        : 'Practise keeping family photos private so only trusted relatives can view.',
+      min: 3,
+      simulator: 'Mehfil',
+      pathTitle: isUrdu ? 'سوشل (Mehfil)' : 'Social (Mehfil)',
+      icon: <Users className="w-6 h-6 text-primary-700" />,
+      illustration: <FamilyCircleHero size={60} />,
+    },
+    {
+      id: 'mehfil-fake-giveaway',
+      path: 'social',
+      title: isUrdu ? 'جعلی وائرل انعامی پوسٹ پہچانیں اور چھپائیں' : 'Spot and report fake viral giveaways',
+      benefit: isUrdu
+        ? 'سوشل میڈیا پر آنے والے انعامی لالچ اور وائرل فراڈ سے بچاؤ۔'
+        : 'Rehearse identifying viral lottery posts and hiding them safely.',
+      min: 3,
+      simulator: 'Mehfil',
+      pathTitle: isUrdu ? 'سوشل (Mehfil)' : 'Social (Mehfil)',
+      icon: <Users className="w-6 h-6 text-primary-700" />,
+      illustration: <ShieldSafety size={60} />,
+    },
+    {
+      id: 'egov-bill-check',
+      path: 'forms',
+      title: isUrdu ? 'سرکاری پورٹل پر بجلی کا بل چیک کریں' : 'Check official utility bill status',
+      benefit: isUrdu
+        ? 'سرکاری پورٹل سے اپنا اصل بل چیک کرنے اور رسید محفوظ کرنے کی مشق۔'
+        : 'Rehearse verifying your genuine government utility bill and saving the receipt.',
+      min: 4,
+      simulator: 'eGov Portal',
+      pathTitle: isUrdu ? 'پورٹل (eGov)' : 'Portal (eGov)',
+      icon: <FileText className="w-6 h-6 text-primary-700" />,
+      illustration: <LightbulbIdea size={60} />,
+    },
   ];
 
   const filteredMissions = allMissions.filter((m) => {
@@ -71,6 +110,8 @@ export const Paths: React.FC = () => {
     { id: 'connect', label: isUrdu ? 'رابطہ (Chatly)' : 'Connect (Chatly)' },
     { id: 'money', label: isUrdu ? 'پیسے (SafeBank)' : 'Money (SafeBank)' },
     { id: 'safety', label: isUrdu ? 'حفاظت (Scam Lab)' : 'Safety (Scam Lab)' },
+    { id: 'social', label: isUrdu ? 'سوشل (Mehfil)' : 'Social (Mehfil)' },
+    { id: 'forms', label: isUrdu ? 'پورٹل (eGov)' : 'Portal (eGov)' },
   ];
 
   return (

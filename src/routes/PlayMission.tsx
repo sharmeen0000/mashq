@@ -17,6 +17,8 @@ import useVoice from '../hooks/useVoice';
 import ChatlySimulator from '../simulators/chatly/ChatlySimulator';
 import SafeBankSimulator from '../simulators/safebank/SafeBankSimulator';
 import ScamLabSimulator from '../simulators/scamlab/ScamLabSimulator';
+import MehfilSimulator from '../simulators/mehfil/MehfilSimulator';
+import EGovSimulator from '../simulators/egov/EGovSimulator';
 import useWakeLock from '../hooks/useWakeLock';
 import haptics from '../utils/haptics';
 
@@ -176,6 +178,22 @@ export const PlayMission: React.FC = () => {
       case 'scamlab':
         return (
           <ScamLabSimulator
+            currentStep={currentStep}
+            onEvent={handleSimulatorEvent}
+            lang={settings.lang}
+          />
+        );
+      case 'mehfil':
+        return (
+          <MehfilSimulator
+            currentStep={currentStep}
+            onEvent={handleSimulatorEvent}
+            lang={settings.lang}
+          />
+        );
+      case 'egov':
+        return (
+          <EGovSimulator
             currentStep={currentStep}
             onEvent={handleSimulatorEvent}
             lang={settings.lang}
